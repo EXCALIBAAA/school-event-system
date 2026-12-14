@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" fill="none" role="presentation">
+    <defs>
+        <g id="fan">
+            <circle cx="0" cy="0" r="16"/>
+            <path d="M-27 120v-70c0-15 12-27 27-27s27 12 27 27v70z"/>
+            <path d="M-20 62l-36-48" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+            <path d="M20 62l36-48" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="-58" cy="10" r="8"/>
+            <circle cx="58" cy="10" r="8"/>
+        </g>
+    </defs>
+
+    <g opacity=".85">
+        <use href="#fan" x="528" y="108" fill="#E8D7B9" color="#E8D7B9"/>
+        <use href="#fan" x="604" y="100" fill="#E8D7B9" color="#E8D7B9"/>
+        <use href="#fan" x="682" y="106" fill="#E8D7B9" color="#E8D7B9"/>
+        <use href="#fan" x="762" y="98" fill="#E8D7B9" color="#E8D7B9"/>
+        <use href="#fan" x="842" y="108" fill="#E8D7B9" color="#E8D7B9"/>
+        <use href="#fan" x="900" y="100" fill="#E8D7B9" color="#E8D7B9"/>
+    </g>
+
+    <g>
+        <use href="#fan" x="570" y="124" fill="#D8BA8E" color="#D8BA8E"/>
+        <use href="#fan" x="652" y="130" fill="#D2B184" color="#D2B184"/>
+        <use href="#fan" x="734" y="122" fill="#D8BA8E" color="#D8BA8E"/>
+        <use href="#fan" x="816" y="128" fill="#D2B184" color="#D2B184"/>
+        <use href="#fan" x="890" y="120" fill="#D8BA8E" color="#D8BA8E"/>
+    </g>
+
+    <g>
+        <path d="M530 36v176" stroke="#C9A877" stroke-width="4" stroke-linecap="round"/>
+        <path d="M532 42c40 6 80 8 118 20-38 12-78 14-118 20z" fill="#F2B233"/>
+        <path d="M552 58l10 6 10-6v14l-10 6-10-6z" fill="#FFF4D8" opacity=".9"/>
+    </g>
+
+    <g fill="#F2B233">
+        <circle cx="688" cy="42" r="4"/>
+        <rect x="722" y="30" width="9" height="9" rx="2" transform="rotate(24 726 34)"/>
+        <circle cx="770" cy="54" r="3"/>
+        <rect x="806" y="34" width="8" height="8" rx="2" transform="rotate(-18 810 38)"/>
+        <circle cx="852" cy="46" r="4"/>
+        <rect x="874" y="26" width="9" height="9" rx="2" transform="rotate(32 878 30)"/>
+    </g>
+    <g fill="#E9A16B">
+        <circle cx="650" cy="62" r="3"/>
+        <rect x="744" y="60" width="7" height="7" rx="2" transform="rotate(18 747 63)"/>
+        <circle cx="828" cy="70" r="3"/>
+    </g>
+</svg>
