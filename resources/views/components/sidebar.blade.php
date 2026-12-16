@@ -31,24 +31,6 @@
 
     $links = $navigation[$currentRole] ?? $navigation['Student'];
 
-    $editRoute = match ($currentRole) {
-        'Faculty' => route('faculty.events.create'),
-        'Administrator' => route('admin.event-approvals'),
-        default => route('student.profile'),
-    };
-
-    $editLabel = match ($currentRole) {
-        'Faculty' => 'Create',
-        'Administrator' => 'Review',
-        default => 'Edit',
-    };
-
-    $editIcon = match ($currentRole) {
-        'Faculty' => 'bi-plus-lg',
-        'Administrator' => 'bi-check2-square',
-        default => 'bi-pencil-fill',
-    };
-
     $roleShort = $currentRole === 'Administrator' ? 'Admin' : $currentRole;
 @endphp
 
@@ -92,8 +74,4 @@
             </a>
         </div>
     </div>
-
-    <a class="sidebar-edit" href="{{ $editRoute }}">
-        <i class="bi {{ $editIcon }}"></i> {{ $editLabel }}
-    </a>
 </aside>
