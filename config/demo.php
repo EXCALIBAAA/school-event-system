@@ -9,6 +9,14 @@
 | values instead of duplicating logic.
 */
 
+// The faculty member who owns the sample event proposals.
+$facultyName = 'Maria Lopez';
+
+/*
+ * carryOver is cash that was already in an event fund before the itemised
+ * payment ledger starts (for example, earlier offline collections). It is
+ * counted in `collected` but has no matching row in `$payments`.
+ */
 $events = [
     [
         'id' => 1,
@@ -20,12 +28,12 @@ $events = [
         'students' => 60,
         'attending' => 45,
         'budget' => 25000,
-        'base' => 25500,
+        'carryOver' => 25500,
         'status' => 'Approved',
         'phase' => 'Upcoming',
         'report' => 'Draft',
         'remarks' => '',
-        'author' => 'Maria Lopez',
+        'author' => $facultyName,
         'postedAt' => 'Nov 20, 2026',
         'cover' => ['icon' => 'bi-flag-fill', 'gradient' => 'green'],
     ],
@@ -39,12 +47,12 @@ $events = [
         'students' => 40,
         'attending' => 28,
         'budget' => 5000,
-        'base' => 0,
+        'carryOver' => 0,
         'status' => 'Pending',
         'phase' => 'Upcoming',
         'report' => 'Draft',
         'remarks' => '',
-        'author' => 'Maria Lopez',
+        'author' => $facultyName,
         'postedAt' => 'Dec 05, 2026',
         'cover' => ['icon' => 'bi-flask-fill', 'gradient' => 'blue'],
     ],
@@ -58,12 +66,12 @@ $events = [
         'students' => 80,
         'attending' => 62,
         'budget' => 18000,
-        'base' => 4000,
+        'carryOver' => 4000,
         'status' => 'Approved',
         'phase' => 'Ongoing',
         'report' => 'Submitted',
         'remarks' => '',
-        'author' => 'Maria Lopez',
+        'author' => $facultyName,
         'postedAt' => 'Nov 28, 2026',
         'cover' => ['icon' => 'bi-trophy-fill', 'gradient' => 'gold'],
     ],
@@ -77,12 +85,12 @@ $events = [
         'students' => 50,
         'attending' => 38,
         'budget' => 12000,
-        'base' => 0,
+        'carryOver' => 0,
         'status' => 'Approved',
         'phase' => 'Upcoming',
         'report' => 'Approved',
         'remarks' => '',
-        'author' => 'Maria Lopez',
+        'author' => $facultyName,
         'postedAt' => 'Dec 01, 2026',
         'cover' => ['icon' => 'bi-music-note-beamed', 'gradient' => 'purple'],
     ],
@@ -127,7 +135,7 @@ foreach ($events as $index => $event) {
     }
 
     $expected = $event['fee'] * $event['students'];
-    $collected = $event['base'] + $verified;
+    $collected = $event['carryOver'] + $verified;
 
     $events[$index]['expected'] = $expected;
     $events[$index]['collected'] = $collected;
@@ -136,20 +144,67 @@ foreach ($events as $index => $event) {
     $events[$index]['unpaid'] = max($expected - $collected, 0);
 }
 
+/*
+ * One source of truth for people. `users` and `profiles` below are derived
+ * from this list, so a name or email only has to change in one place.
+ */
+$people = [
+    [
+        'id' => 1,
+        'name' => 'Juan Santos',
+        'email' => 'juan@example.com',
+        'role' => 'Student',
+        'status' => 'Active',
+        'section' => 'Grade 12 — STEM A',
+    ],
+    [
+        'id' => 2,
+        'name' => 'Maria Lopez',
+        'email' => 'maria@example.com',
+        'role' => 'Faculty',
+        'status' => 'Active',
+        'position' => 'Student Council Treasurer',
+        'organization' => 'Supreme Student Government',
+    ],
+    ['id' => 3, 'name' => 'Ana Cruz', 'email' => 'ana@example.com', 'role' => 'Student', 'status' => 'Active'],
+    ['id' => 4, 'name' => 'Ben Reyes', 'email' => 'ben@example.com', 'role' => 'Student', 'status' => 'Active'],
+    ['id' => 5, 'name' => 'Carla Diaz', 'email' => 'carla@example.com', 'role' => 'Student', 'status' => 'Active'],
+    ['id' => 6, 'name' => 'Dan Lim', 'email' => 'dan@example.com', 'role' => 'Student', 'status' => 'Active'],
+    [
+        'id' => 7,
+        'name' => 'Admin User',
+        'email' => 'admin@example.com',
+        'role' => 'Administrator',
+        'status' => 'Active',
+        'office' => 'Office of Student Affairs',
+    ],
+];
+
+$profiles = [];
+foreach ($people as $person) {
+    $profiles[$person['role']] ??= $person;
+}
+
+$users = array_map(fn (array $person) => [
+    'id' => $person['id'],
+    'name' => $person['name'],
+    'email' => $person['email'],
+    'role' => $person['role'],
+    'status' => $person['status'],
+], $people);
+
 return [
+    /*
+     * Fixed "today" for the prototype, so "Upcoming Events" does not change
+     * meaning as time passes. Move it forward when you update the sample data.
+     */
+    'referenceDate' => '2026-12-16',
+
     'events' => $events,
     'payments' => $payments,
     'expenses' => $expenses,
 
-    'users' => [
-        ['id' => 1, 'name' => 'Juan Santos', 'email' => 'juan@example.com', 'role' => 'Student', 'status' => 'Active'],
-        ['id' => 2, 'name' => 'Maria Lopez', 'email' => 'maria@example.com', 'role' => 'Faculty', 'status' => 'Active'],
-        ['id' => 3, 'name' => 'Ana Cruz', 'email' => 'ana@example.com', 'role' => 'Student', 'status' => 'Active'],
-        ['id' => 4, 'name' => 'Ben Reyes', 'email' => 'ben@example.com', 'role' => 'Student', 'status' => 'Active'],
-        ['id' => 5, 'name' => 'Carla Diaz', 'email' => 'carla@example.com', 'role' => 'Student', 'status' => 'Active'],
-        ['id' => 6, 'name' => 'Dan Lim', 'email' => 'dan@example.com', 'role' => 'Student', 'status' => 'Active'],
-        ['id' => 7, 'name' => 'Admin User', 'email' => 'admin@example.com', 'role' => 'Administrator', 'status' => 'Active'],
-    ],
+    'users' => $users,
 
     'notes' => [
         ['to' => 'Administrator', 'text' => 'Science Fair is waiting for approval.', 'date' => 'Dec 08, 2026'],
@@ -189,9 +244,5 @@ return [
         ],
     ],
 
-    'profiles' => [
-        'Student' => ['name' => 'Juan Santos', 'email' => 'juan@example.com'],
-        'Faculty' => ['name' => 'Maria Lopez', 'email' => 'maria@example.com'],
-        'Administrator' => ['name' => 'Admin User', 'email' => 'admin@example.com'],
-    ],
+    'profiles' => $profiles,
 ];

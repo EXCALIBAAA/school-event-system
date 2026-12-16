@@ -4,11 +4,8 @@
 
 @section('content')
     @php
-        $profile = config('demo.profiles.Faculty');
-        $initials = collect(explode(' ', $profile['name']))
-            ->map(fn ($part) => strtoupper(substr($part, 0, 1)))
-            ->take(2)
-            ->implode('');
+        $profile = \App\Support\Demo::profile('Faculty');
+        $initials = \App\Support\Demo::initials($profile['name']);
     @endphp
 
     <div class="mb-3">
@@ -62,7 +59,7 @@
                             <div class="col-md-6">
                                 <label class="form-label" for="event-budget">Proposed budget</label>
                                 <div class="input-group">
-                                    <span class="input-group-text">&#8369;</span>
+                                    <span class="input-group-text">₱</span>
                                     <input class="form-control" id="event-budget" name="budget" type="number" min="1" required>
                                 </div>
                             </div>
@@ -70,7 +67,7 @@
                             <div class="col-md-6">
                                 <label class="form-label" for="event-fee">Contribution per student</label>
                                 <div class="input-group">
-                                    <span class="input-group-text">&#8369;</span>
+                                    <span class="input-group-text">₱</span>
                                     <input class="form-control" id="event-fee" name="fee" type="number" min="1" required>
                                 </div>
                             </div>

@@ -4,8 +4,8 @@
 
 @section('content')
     @php
-        $events = collect(config('demo.events'));
-        $expenses = collect(config('demo.expenses'));
+        $events = \App\Support\Demo::events();
+        $expenses = \App\Support\Demo::expenses();
     @endphp
 
     <div class="mb-4">
@@ -28,21 +28,21 @@
                     <div class="card-body">
                         <div class="d-flex justify-content-between py-1 border-bottom">
                             <span class="text-muted">Total collections</span>
-                            <strong>&#8369;{{ number_format($event['collected']) }}</strong>
+                            <strong>{{ \App\Support\Demo::peso($event['collected']) }}</strong>
                         </div>
                         @foreach ($eventExpenses as $expense)
                             <div class="d-flex justify-content-between py-1 border-bottom">
                                 <span class="text-muted small">{{ $expense['item'] }}</span>
-                                <span class="small">&#8369;{{ number_format($expense['amount']) }}</span>
+                                <span class="small">{{ \App\Support\Demo::peso($expense['amount']) }}</span>
                             </div>
                         @endforeach
                         <div class="d-flex justify-content-between py-1 border-bottom">
                             <span class="text-muted">Total expenses</span>
-                            <strong>&#8369;{{ number_format($event['spent']) }}</strong>
+                            <strong>{{ \App\Support\Demo::peso($event['spent']) }}</strong>
                         </div>
                         <div class="d-flex justify-content-between py-1">
                             <span class="text-muted">Remaining balance</span>
-                            <strong class="text-brand">&#8369;{{ number_format($event['balance']) }}</strong>
+                            <strong class="text-brand">{{ \App\Support\Demo::peso($event['balance']) }}</strong>
                         </div>
 
                         @if ($event['report'] === 'Returned' && $event['remarks'])

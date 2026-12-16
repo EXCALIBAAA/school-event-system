@@ -4,7 +4,8 @@
 
 @section('content')
     @php
-        $users = collect(config('demo.users'));
+        $users = \App\Support\Demo::users();
+
         $students = $users->where('role', 'Student')->count();
         $faculty = $users->where('role', 'Faculty')->count();
         $admins = $users->where('role', 'Administrator')->count();
@@ -17,22 +18,22 @@
 
     <div class="row g-3 mb-4">
         <div class="col-sm-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-person-badge"></i></div>
-                <div><span class="stat-label">Students</span><span class="stat-value" data-stat="count-student">{{ $students }}</span></div>
-            </div>
+            <x-stat-card label="Students"
+                         :value="$students"
+                         icon="bi-person-badge"
+                         stat="count-student" />
         </div>
         <div class="col-sm-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-calendar2-check"></i></div>
-                <div><span class="stat-label">Faculty</span><span class="stat-value" data-stat="count-faculty">{{ $faculty }}</span></div>
-            </div>
+            <x-stat-card label="Faculty"
+                         :value="$faculty"
+                         icon="bi-calendar2-check"
+                         stat="count-faculty" />
         </div>
         <div class="col-sm-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-shield-check"></i></div>
-                <div><span class="stat-label">Administrators</span><span class="stat-value" data-stat="count-administrator">{{ $admins }}</span></div>
-            </div>
+            <x-stat-card label="Administrators"
+                         :value="$admins"
+                         icon="bi-shield-check"
+                         stat="count-administrator" />
         </div>
     </div>
 

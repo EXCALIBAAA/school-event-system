@@ -2,7 +2,7 @@
     $currentRole = request()->routeIs('student.*')
         ? 'Student'
         : (request()->routeIs('faculty.*') ? 'Faculty' : 'Administrator');
-    $currentProfile = config('demo.profiles.' . $currentRole, ['name' => 'Guest', 'email' => '']);
+    $currentProfile = \App\Support\Demo::profile($currentRole);
 @endphp
 <!DOCTYPE html>
 <html lang="en">

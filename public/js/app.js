@@ -79,7 +79,8 @@
             current = parseFloat(String(el.textContent).replace(/[^0-9.-]/g, '')) || 0;
         }
 
-        var next = current + delta;
+        // A counter must never drift below zero.
+        var next = Math.max(0, current + delta);
         el.dataset.value = next;
         el.textContent = el.dataset.format === 'money' ? money(next) : next.toLocaleString('en-PH');
     }
@@ -303,27 +304,41 @@
     };
 
     ACTIONS['pay-contribution'] = function (trigger, params) {
-        var fee = parseFloat(params.fee || 0);
         var scope = document.querySelector('[data-event-scope="' + params.event + '"]');
-
         var button = (scope && scope.querySelector('[data-action="pay-contribution"]')) || trigger;
+        var fee = parseFloat(params.fee || 0);
+
+        // The event details page tracks what is still owed. The event list
+        // does not, so it only marks the button as used.
+        var tracked = scope && scope.querySelector('[data-field="remaining"]');
+
+        if (tracked) {
+            var remaining = fieldNumber(scope, 'remaining');
+            if (remaining <= 0) {
+                showToast('This contribution is already settled.');
+                return;
+            }
+            fee = Math.min(fee, remaining);
+        }
+
         if (button) {
             button.disabled = true;
             button.innerHTML = '<i class="bi bi-check2"></i> Payment submitted';
         }
 
-        if (scope) {
+        if (tracked) {
             var pending = fieldNumber(scope, 'pending') + fee;
-            var remaining = Math.max(fieldNumber(scope, 'remaining') - fee, 0);
+            var remainingAfter = Math.max(fieldNumber(scope, 'remaining') - fee, 0);
+            var settled = fieldNumber(scope, 'settled') + fee;
+            var total = parseFloat(scope.dataset.fee) || (settled + remainingAfter);
 
             setField(scope, 'pending', money(pending));
-            setField(scope, 'remaining', money(remaining));
+            setField(scope, 'remaining', money(remainingAfter));
+            setField(scope, 'settled', money(settled));
 
+            // The bar always shows settled money, the same value as the label.
             var progress = scope.querySelector('[data-field="progress"]');
             if (progress) {
-                var paid = fieldNumber(scope, 'paid');
-                var settled = paid + pending;
-                var total = settled + remaining;
                 var percent = total > 0 ? Math.min(100, (settled / total) * 100) : 0;
                 progress.style.width = percent + '%';
             }
@@ -368,12 +383,52 @@
     /* -------------------------------------------------------- form actions */
     var FORM_ACTIONS = {};
 
+    /**
+     * Keep the amount field in step with the selected event.
+     *
+     * Every option carries the amount that is still outstanding for that
+     * event, so the field is filled in and capped automatically.
+     */
+    function syncPaymentAmount(form) {
+        var select = form ? form.querySelector('[name="event"]') : null;
+        var amount = form ? form.querySelector('[name="amount"]') : null;
+
+        if (!select || !amount) {
+            return;
+        }
+
+        var option = select.options[select.selectedIndex];
+        var fee = option ? option.dataset.fee : '';
+
+        if (fee !== undefined && fee !== '') {
+            amount.value = fee;
+            amount.max = fee;
+        }
+    }
+
     FORM_ACTIONS['submit-payment'] = function (form, data) {
         var select = form.querySelector('[name="event"]');
         var option = select && select.options[select.selectedIndex];
         var eventTitle = option ? option.textContent.split('—')[0].trim() : 'Event';
         var amount = parseFloat(data.get('amount')) || 0;
         var reference = (data.get('reference') || '').trim();
+        var amountInput = form.querySelector('[name="amount"]');
+        var limit = amountInput ? parseFloat(amountInput.max) : NaN;
+
+        if (!reference) {
+            showToast('Please enter a reference number.');
+            return;
+        }
+
+        if (amount <= 0) {
+            showToast('Please enter an amount greater than zero.');
+            return;
+        }
+
+        if (!isNaN(limit) && amount > limit) {
+            showToast('The amount cannot exceed the remaining balance.');
+            return;
+        }
 
         appendRow('student-payments',
             '<td>' + escapeHtml(eventTitle) + '</td>' +
@@ -385,6 +440,7 @@
         updateStat('payment-records', 1);
 
         form.reset();
+        syncPaymentAmount(form);
         showToast('Payment submitted for ' + eventTitle + '.');
     };
 
@@ -473,6 +529,11 @@
         var item = (data.get('item') || '').trim();
         var category = data.get('category') || '';
         var amount = parseFloat(data.get('amount')) || 0;
+
+        if (amount <= 0) {
+            showToast('Please enter an amount greater than zero.');
+            return;
+        }
 
         appendRow('expense-rows',
             '<td>' + escapeHtml(eventTitle) + '</td>' +
@@ -626,6 +687,18 @@
             if (demoForm.dataset.reset !== 'false') {
                 demoForm.reset();
             }
+        }
+    });
+
+    /* ------------------------------------------- payment amount + selects */
+    document.querySelectorAll('form[data-action-form="submit-payment"]').forEach(function (form) {
+        syncPaymentAmount(form);
+
+        var select = form.querySelector('[name="event"]');
+        if (select) {
+            select.addEventListener('change', function () {
+                syncPaymentAmount(form);
+            });
         }
     });
 

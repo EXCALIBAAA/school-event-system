@@ -4,7 +4,7 @@
 
 @section('content')
     @php
-        $events = collect(config('demo.events'));
+        $events = \App\Support\Demo::events();
     @endphp
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
@@ -41,8 +41,8 @@
                             <td>{{ date('M d, Y', strtotime($event['date'])) }}</td>
                             <td><span class="badge-status {{ strtolower($event['status']) }}">{{ $event['status'] }}</span></td>
                             <td><span class="badge-status {{ strtolower($event['phase']) }}">{{ $event['phase'] }}</span></td>
-                            <td>&#8369;{{ number_format($event['collected']) }}</td>
-                            <td>&#8369;{{ number_format($event['spent']) }}</td>
+                            <td>{{ \App\Support\Demo::peso($event['collected']) }}</td>
+                            <td>{{ \App\Support\Demo::peso($event['spent']) }}</td>
                             <td><span class="badge-status {{ strtolower($event['report']) }}">{{ $event['report'] }}</span></td>
                         </tr>
                     @empty

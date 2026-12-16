@@ -4,8 +4,8 @@
 
 @section('content')
     @php
-        $events = collect(config('demo.events'));
-        $pending = $events->where('status', 'Pending');
+        $events = \App\Support\Demo::events();
+        $pending = \App\Support\Demo::pendingEvents();
         $reviewed = $events->whereIn('status', ['Approved', 'Rejected']);
     @endphp
 
@@ -36,11 +36,11 @@
                             <div class="row g-2 mb-3">
                                 <div class="col-4">
                                     <span class="stat-label">Budget</span>
-                                    <strong class="d-block">&#8369;{{ number_format($event['budget']) }}</strong>
+                                    <strong class="d-block">{{ \App\Support\Demo::peso($event['budget']) }}</strong>
                                 </div>
                                 <div class="col-4">
                                     <span class="stat-label">Contribution</span>
-                                    <strong class="d-block">&#8369;{{ number_format($event['fee']) }}</strong>
+                                    <strong class="d-block">{{ \App\Support\Demo::peso($event['fee']) }}</strong>
                                 </div>
                                 <div class="col-4">
                                     <span class="stat-label">Students</span>

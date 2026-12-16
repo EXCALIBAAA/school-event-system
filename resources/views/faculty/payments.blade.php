@@ -4,8 +4,9 @@
 
 @section('content')
     @php
-        $payments = collect(config('demo.payments'));
-        $events = collect(config('demo.events'))->keyBy('id');
+        $payments = \App\Support\Demo::payments();
+        $events = \App\Support\Demo::events()->keyBy('id');
+
         $verified = $payments->where('status', 'Verified')->sum('amount');
         $pending = $payments->where('status', 'Pending')->count();
     @endphp
@@ -21,31 +22,20 @@
 
     <div class="row g-3 mb-4">
         <div class="col-sm-6 col-xl-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-check2-circle"></i></div>
-                <div>
-                    <span class="stat-label">Verified total</span>
-                    <span class="stat-value" data-stat="verified-total" data-format="money">&#8369;{{ number_format($verified) }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Verified total"
+                         :value="\App\Support\Demo::peso($verified)"
+                         icon="bi-check2-circle"
+                         stat="verified-total"
+                         format="money" />
         </div>
         <div class="col-sm-6 col-xl-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
-                <div>
-                    <span class="stat-label">Pending payments</span>
-                    <span class="stat-value" data-stat="pending-count">{{ $pending }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Pending payments"
+                         :value="$pending"
+                         icon="bi-hourglass-split"
+                         stat="pending-count" />
         </div>
         <div class="col-sm-6 col-xl-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-receipt"></i></div>
-                <div>
-                    <span class="stat-label">All records</span>
-                    <span class="stat-value">{{ $payments->count() }}</span>
-                </div>
-            </div>
+            <x-stat-card label="All records" :value="$payments->count()" icon="bi-receipt" />
         </div>
     </div>
 
@@ -70,7 +60,7 @@
                             <td>{{ $payment['student'] }}</td>
                             <td>{{ $events[$payment['eventId']]['title'] ?? 'Event #' . $payment['eventId'] }}</td>
                             <td>{{ $payment['ref'] }}</td>
-                            <td>&#8369;{{ number_format($payment['amount']) }}</td>
+                            <td>{{ \App\Support\Demo::peso($payment['amount']) }}</td>
                             <td>{{ date('M d, Y', strtotime($payment['date'])) }}</td>
                             <td><span class="badge-status {{ strtolower($payment['status']) }}">{{ $payment['status'] }}</span></td>
                             <td class="text-end" data-row-actions>

@@ -4,7 +4,17 @@
 
 @section('content')
     @php
-        $events = collect(config('demo.events'))->where('status', 'Approved');
+        $events = \App\Support\Demo::approvedEvents();
+        $profile = \App\Support\Demo::profile('Student');
+
+        /*
+         * Amount already settled per event, so a card never offers a payment
+         * for a contribution that is already paid.
+         */
+        $settledByEvent = \App\Support\Demo::paymentsFor($profile['name'])
+            ->whereIn('status', ['Verified', 'Pending'])
+            ->groupBy('eventId')
+            ->map(fn ($rows) => $rows->sum('amount'));
     @endphp
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
@@ -31,7 +41,7 @@
 
                         <div class="event-meta mb-3">
                             <div><i class="bi bi-geo-alt"></i> {{ $event['venue'] }}</div>
-                            <div><i class="bi bi-cash"></i> &#8369;{{ number_format($event['fee']) }} per student</div>
+                            <div><i class="bi bi-cash"></i> {{ \App\Support\Demo::peso($event['fee']) }} per student</div>
                             <div><i class="bi bi-people"></i> {{ $event['students'] }} students expected</div>
                         </div>
 
@@ -40,14 +50,21 @@
                                href="{{ route('student.event-details', ['event' => $event['id']]) }}">
                                 Details
                             </a>
-                            <button class="btn btn-sm btn-brand"
-                                    data-action="pay-contribution"
-                                    data-event="{{ $event['id'] }}"
-                                    data-fee="{{ $event['fee'] }}"
-                                    data-title="{{ $event['title'] }}"
-                                    data-confirm="Submit &#8369;{{ number_format($event['fee']) }} for {{ $event['title'] }}?">
-                                Pay contribution
-                            </button>
+                            @php($remaining = max($event['fee'] - $settledByEvent->get($event['id'], 0), 0))
+                            @if ($remaining > 0)
+                                <button class="btn btn-sm btn-brand"
+                                        data-action="pay-contribution"
+                                        data-event="{{ $event['id'] }}"
+                                        data-fee="{{ $remaining }}"
+                                        data-title="{{ $event['title'] }}"
+                                        data-confirm="Submit {{ \App\Support\Demo::peso($remaining) }} for {{ $event['title'] }}?">
+                                    Pay {{ \App\Support\Demo::peso($remaining) }}
+                                </button>
+                            @else
+                                <span class="btn btn-sm btn-light disabled" aria-disabled="true">
+                                    <i class="bi bi-check2-circle"></i> Settled
+                                </span>
+                            @endif
                         </div>
                     </div>
                 </div>

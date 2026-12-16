@@ -4,12 +4,10 @@
 
 @section('content')
     @php
-        $events = config('demo.events');
-        $eventId = (int) ($event ?? 0);
-        $current = collect($events)->firstWhere('id', $eventId) ?? $events[0];
+        $current = \App\Support\Demo::eventOrFail($event ?? null);
 
-        $payments = collect(config('demo.payments'))->where('eventId', $current['id']);
-        $expenses = collect(config('demo.expenses'))->where('eventId', $current['id']);
+        $payments = \App\Support\Demo::payments()->where('eventId', $current['id']);
+        $expenses = \App\Support\Demo::expenses()->where('eventId', $current['id']);
     @endphp
 
     <div class="mb-3">
@@ -29,8 +27,8 @@
                 {{ date('M d, Y', strtotime($current['date'])) }} &middot; {{ $current['venue'] }}
             </p>
             <p class="text-muted mb-0 mt-1">
-                <span data-field="fee">&#8369;{{ number_format($current['fee']) }} contribution</span> &middot;
-                <span data-field="budget">&#8369;{{ number_format($current['budget']) }} budget</span>
+                <span data-field="fee">{{ \App\Support\Demo::peso($current['fee']) }} contribution</span> &middot;
+                <span data-field="budget">{{ \App\Support\Demo::peso($current['budget']) }} budget</span>
             </p>
         </div>
         <div class="d-flex gap-2">
@@ -53,40 +51,16 @@
 
     <div class="row g-3 mb-3">
         <div class="col-sm-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-people"></i></div>
-                <div>
-                    <span class="stat-label">Expected</span>
-                    <span class="stat-value">&#8369;{{ number_format($current['expected']) }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Expected" :value="\App\Support\Demo::peso($current['expected'])" icon="bi-people" />
         </div>
         <div class="col-sm-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
-                <div>
-                    <span class="stat-label">Collected</span>
-                    <span class="stat-value">&#8369;{{ number_format($current['collected']) }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Collected" :value="\App\Support\Demo::peso($current['collected'])" icon="bi-cash-stack" />
         </div>
         <div class="col-sm-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-receipt"></i></div>
-                <div>
-                    <span class="stat-label">Spent</span>
-                    <span class="stat-value">&#8369;{{ number_format($current['spent']) }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Spent" :value="\App\Support\Demo::peso($current['spent'])" icon="bi-receipt" />
         </div>
         <div class="col-sm-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-wallet2"></i></div>
-                <div>
-                    <span class="stat-label">Balance</span>
-                    <span class="stat-value">&#8369;{{ number_format($current['balance']) }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Balance" :value="\App\Support\Demo::peso($current['balance'])" icon="bi-wallet2" />
         </div>
     </div>
 
@@ -104,7 +78,7 @@
                                 <tr>
                                     <td>{{ $payment['student'] }}</td>
                                     <td>{{ $payment['ref'] }}</td>
-                                    <td>&#8369;{{ number_format($payment['amount']) }}</td>
+                                    <td>{{ \App\Support\Demo::peso($payment['amount']) }}</td>
                                     <td><span class="badge-status {{ strtolower($payment['status']) }}">{{ $payment['status'] }}</span></td>
                                 </tr>
                             @empty
@@ -129,7 +103,7 @@
                                 <tr>
                                     <td>{{ $expense['item'] }}</td>
                                     <td>{{ $expense['category'] }}</td>
-                                    <td class="text-end">&#8369;{{ number_format($expense['amount']) }}</td>
+                                    <td class="text-end">{{ \App\Support\Demo::peso($expense['amount']) }}</td>
                                 </tr>
                             @empty
                                 <tr><td colspan="3"><div class="empty-state"><i class="bi bi-receipt"></i>No expenses recorded.</div></td></tr>

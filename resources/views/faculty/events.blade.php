@@ -4,14 +4,13 @@
 
 @section('content')
     @php
-        $profile = config('demo.profiles.Faculty');
-        $initials = collect(explode(' ', $profile['name']))
-            ->map(fn ($part) => strtoupper(substr($part, 0, 1)))
-            ->take(2)
-            ->implode('');
-        $posts = collect(config('demo.events'))
-            ->sortByDesc(fn ($event) => strtotime($event['postedAt']))
+        $profile = \App\Support\Demo::profile('Faculty');
+        $initials = \App\Support\Demo::initials($profile['name']);
+
+        $posts = \App\Support\Demo::events()
+            ->sortByDesc(fn (array $event) => strtotime($event['postedAt']))
             ->values();
+
         $approvedCount = $posts->where('status', 'Approved')->count();
         $pendingCount = $posts->where('status', 'Pending')->count();
         $studentsInvolved = $posts->sum('students');
@@ -82,8 +81,8 @@
                                 <span class="post-chip"><i class="bi bi-calendar-event"></i>{{ date('M d, Y', strtotime($post['date'])) }}</span>
                                 <span class="post-chip"><i class="bi bi-geo-alt"></i>{{ $post['venue'] }}</span>
                                 <span class="post-chip"><i class="bi bi-people"></i>{{ $post['students'] }} students</span>
-                                <span class="post-chip"><i class="bi bi-cash"></i><span data-field="fee">&#8369;{{ number_format($post['fee']) }} contribution</span></span>
-                                <span class="post-chip"><i class="bi bi-wallet2"></i><span data-field="budget">&#8369;{{ number_format($post['budget']) }} budget</span></span>
+                                <span class="post-chip"><i class="bi bi-cash"></i><span data-field="fee">{{ \App\Support\Demo::peso($post['fee']) }} contribution</span></span>
+                                <span class="post-chip"><i class="bi bi-wallet2"></i><span data-field="budget">{{ \App\Support\Demo::peso($post['budget']) }} budget</span></span>
                             </div>
                         </div>
 

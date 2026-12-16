@@ -4,9 +4,9 @@
 
 @section('content')
     @php
-        $events = collect(config('demo.events'))->where('status', 'Approved');
-        $payments = collect(config('demo.payments'));
-        $students = collect(config('demo.users'))->where('role', 'Student');
+        $events = \App\Support\Demo::approvedEvents();
+        $payments = \App\Support\Demo::payments();
+        $students = \App\Support\Demo::users()->where('role', 'Student');
     @endphp
 
     <div class="mb-4">
@@ -17,7 +17,7 @@
     @forelse ($events as $event)
         @php
             $paidNames = $payments->where('eventId', $event['id'])->where('status', 'Verified')->pluck('student');
-            $progress = $event['expected'] > 0 ? min(100, ($event['collected'] / $event['expected']) * 100) : 0;
+            $progress = \App\Support\Demo::percent($event['collected'], $event['expected']);
         @endphp
 
         <div class="card mb-3">
@@ -29,15 +29,15 @@
                 <div class="row g-3 mb-3">
                     <div class="col-sm-4">
                         <span class="stat-label">Expected</span>
-                        <strong class="d-block">&#8369;{{ number_format($event['expected']) }}</strong>
+                        <strong class="d-block">{{ \App\Support\Demo::peso($event['expected']) }}</strong>
                     </div>
                     <div class="col-sm-4">
                         <span class="stat-label">Collected</span>
-                        <strong class="d-block">&#8369;{{ number_format($event['collected']) }}</strong>
+                        <strong class="d-block">{{ \App\Support\Demo::peso($event['collected']) }}</strong>
                     </div>
                     <div class="col-sm-4">
                         <span class="stat-label">Unpaid</span>
-                        <strong class="d-block">&#8369;{{ number_format($event['unpaid']) }}</strong>
+                        <strong class="d-block">{{ \App\Support\Demo::peso($event['unpaid']) }}</strong>
                     </div>
                 </div>
 
@@ -55,7 +55,7 @@
                             @foreach ($students as $student)
                                 <tr>
                                     <td>{{ $student['name'] }}</td>
-                                    <td>&#8369;{{ number_format($event['fee']) }}</td>
+                                    <td>{{ \App\Support\Demo::peso($event['fee']) }}</td>
                                     <td>
                                         @if ($paidNames->contains($student['name']))
                                             <span class="badge-status paid">Paid</span>

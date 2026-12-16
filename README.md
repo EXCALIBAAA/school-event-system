@@ -31,13 +31,23 @@ so the prototype works without remote images or chart libraries.
 ## Project structure
 
 ```text
+app/Support/Demo.php          shared data access, totals, percentages, chart geometry
+config/demo.php               sample data (one people list feeds users + profiles)
 resources/views/
 ├── layouts/app.blade.php
 ├── components/
 │   ├── sidebar.blade.php
 │   ├── navbar.blade.php
 │   ├── notification.blade.php
-│   └── modal.blade.php
+│   ├── modal.blade.php
+│   ├── stat-card.blade.php      shared stat card
+│   ├── dash-stat.blade.php      dashboard stat card
+│   ├── dash-events.blade.php    upcoming events card
+│   ├── funds-chart.blade.php    SVG funds chart card
+│   ├── event-progress.blade.php progress ring card
+│   ├── activity-feed.blade.php  recent activity card
+│   ├── profile-card.blade.php   profile summary card
+│   └── profile-form.blade.php   profile form card
 ├── auth/login.blade.php
 ├── student/    (6 pages)
 ├── faculty/    (9 pages — event feed lives in faculty/events.blade.php)
@@ -46,6 +56,26 @@ resources/views/
 
 Every page extends `layouts.app` and sends its navigation through named routes defined in
 `routes/web.php`.
+
+## Where the logic lives
+
+- **`app/Support/Demo.php`** is the single place for lookups, totals, percentages and the
+  funds-chart geometry. Blade files only describe the UI, so the same number is never
+  calculated twice. Replace this class with real models later.
+- **`config/demo.php`** holds the sample data. People live in one `$people` list; `users`
+  and `profiles` are derived from it. `referenceDate` is the prototype's fixed "today", so
+  "Upcoming Events" stays stable.
+- **`public/js/app.js`** owns every page interaction. Actions are registered in `ACTIONS`
+  and `FORM_ACTIONS` and use event delegation, so there are no inline handlers.
+
+## Tests
+
+```bash
+php artisan test
+```
+
+`EventFlowRoutesTest` renders all 25 pages, checks the 404 for unknown events and old
+`/organizer/*` URLs. `DemoDataTest` guards the shared helpers.
 
 ## Running the app
 

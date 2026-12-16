@@ -9,9 +9,14 @@
     --muted: #747c8f;
     --bg: #f7f1e8;
     --surface: #fffdfa;
+    --surface-white: #ffffff;
     --line: #ece2d1;
+    --line-soft: #f7f0e4;
+    --line-warm: #f4ecdf;
     --danger: #b4463f;
     --success: #2f8f5b;
+    --shadow-card: 0 8px 22px rgba(17, 28, 51, .04);
+    --shadow-panel: 0 8px 24px rgba(17, 28, 51, .045);
     --sidebar-width: 238px;
 }
 
@@ -334,13 +339,13 @@ body {
     padding: 0;
     border: 1px solid var(--line);
     border-radius: 50%;
-    background: #fff;
+    background: var(--surface-white);
     color: var(--ink);
     box-shadow: 0 4px 12px rgba(17, 28, 51, .05);
 }
 
 .app-navbar .btn-light:hover {
-    background: #fff;
+    background: var(--surface-white);
     border-color: var(--gold);
     color: var(--brand);
 }
@@ -384,22 +389,16 @@ body {
     letter-spacing: -.02em;
 }
 
-.section-title {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
 .card {
     border: 1px solid var(--line);
     border-radius: 18px;
     background: var(--surface);
-    box-shadow: 0 8px 24px rgba(17, 28, 51, .045);
+    box-shadow: var(--shadow-panel);
 }
 
 .card-header {
     background: transparent;
-    border-bottom: 1px solid #f4ecdf;
+    border-bottom: 1px solid var(--line-warm);
     border-radius: 18px 18px 0 0 !important;
     font-weight: 600;
     padding: 16px 20px;
@@ -415,10 +414,10 @@ body {
     gap: 14px;
     height: 100%;
     padding: 18px;
-    background: #fff;
+    background: var(--surface-white);
     border: 1px solid var(--line);
     border-radius: 16px;
-    box-shadow: 0 8px 22px rgba(17, 28, 51, .04);
+    box-shadow: var(--shadow-card);
 }
 
 .stat-icon {
@@ -487,8 +486,7 @@ body {
 .badge-status.approved,
 .badge-status.verified,
 .badge-status.paid,
-.badge-status.active,
-.badge-status.completed {
+.badge-status.active {
     background: #d9f2e3;
     color: #146c43;
 }
@@ -504,8 +502,7 @@ body {
 .badge-status.rejected,
 .badge-status.returned,
 .badge-status.unpaid,
-.badge-status.inactive,
-.badge-status.overdue {
+.badge-status.inactive {
     background: #f9dcdc;
     color: #9b1c1c;
 }
@@ -531,21 +528,6 @@ body {
     color: #fff;
 }
 
-.btn-gold {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--brand);
-    font-weight: 600;
-    border-radius: 10px;
-}
-
-.btn-gold:hover,
-.btn-gold:focus {
-    background: #e3a21e;
-    border-color: #e3a21e;
-    color: var(--brand);
-}
-
 .text-brand {
     color: var(--orange) !important;
 }
@@ -561,30 +543,11 @@ body {
     background: var(--gold);
 }
 
-.progress-bar.gold {
-    background: var(--gold);
-}
-
 .progress-bar.navy {
     background: var(--brand);
 }
 
 /* ----------------------------------------------------------- lists/notes */
-.list-clean {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.list-clean li {
-    padding: 11px 0;
-    border-bottom: 1px dashed var(--line);
-}
-
-.list-clean li:last-child {
-    border-bottom: 0;
-}
-
 .note-item {
     display: flex;
     gap: 8px;
@@ -1049,10 +1012,10 @@ body {
     gap: 13px;
     height: 100%;
     padding: 17px 18px;
-    background: #fff;
+    background: var(--surface-white);
     border: 1px solid var(--line);
     border-radius: 16px;
-    box-shadow: 0 8px 22px rgba(17, 28, 51, .04);
+    box-shadow: var(--shadow-card);
 }
 
 .dash-stat .stat-icon {
@@ -1109,10 +1072,10 @@ body {
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    background: #fff;
+    background: var(--surface-white);
     border: 1px solid var(--line);
     border-radius: 18px;
-    box-shadow: 0 8px 24px rgba(17, 28, 51, .045);
+    box-shadow: var(--shadow-panel);
 }
 
 .dash-card-head {
@@ -1162,7 +1125,7 @@ body {
     align-items: center;
     gap: 12px;
     padding: 11px 20px;
-    border-top: 1px solid #f7f0e4;
+    border-top: 1px solid var(--line-soft);
 }
 
 .dash-event:first-child {
@@ -1337,7 +1300,7 @@ body {
     display: flex;
     gap: 11px;
     padding: 11px 20px;
-    border-top: 1px solid #f7f0e4;
+    border-top: 1px solid var(--line-soft);
 }
 
 .activity-item:first-child {

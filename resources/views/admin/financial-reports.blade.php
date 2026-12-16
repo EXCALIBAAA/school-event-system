@@ -4,14 +4,14 @@
 
 @section('content')
     @php
-        $events = collect(config('demo.events'));
-        $approved = $events->where('status', 'Approved');
+        $approved = \App\Support\Demo::approvedEvents();
+
         $expected = $approved->sum('expected');
         $collected = $approved->sum('collected');
         $spent = $approved->sum('spent');
         $balance = $approved->sum('balance');
         $unpaid = $approved->sum('unpaid');
-        $collectionRate = $expected > 0 ? min(100, ($collected / $expected) * 100) : 0;
+        $collectionRate = \App\Support\Demo::percent($collected, $expected);
     @endphp
 
     <div class="mb-4">
@@ -21,28 +21,24 @@
 
     <div class="row g-3 mb-4">
         <div class="col-sm-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-people"></i></div>
-                <div><span class="stat-label">Expected contributions</span><span class="stat-value">&#8369;{{ number_format($expected) }}</span></div>
-            </div>
+            <x-stat-card label="Expected contributions"
+                         :value="\App\Support\Demo::peso($expected)"
+                         icon="bi-people" />
         </div>
         <div class="col-sm-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
-                <div><span class="stat-label">Collected</span><span class="stat-value">&#8369;{{ number_format($collected) }}</span></div>
-            </div>
+            <x-stat-card label="Collected"
+                         :value="\App\Support\Demo::peso($collected)"
+                         icon="bi-cash-stack" />
         </div>
         <div class="col-sm-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-receipt"></i></div>
-                <div><span class="stat-label">Total expenses</span><span class="stat-value">&#8369;{{ number_format($spent) }}</span></div>
-            </div>
+            <x-stat-card label="Total expenses"
+                         :value="\App\Support\Demo::peso($spent)"
+                         icon="bi-receipt" />
         </div>
         <div class="col-sm-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-wallet2"></i></div>
-                <div><span class="stat-label">Remaining balance</span><span class="stat-value">&#8369;{{ number_format($balance) }}</span></div>
-            </div>
+            <x-stat-card label="Remaining balance"
+                         :value="\App\Support\Demo::peso($balance)"
+                         icon="bi-wallet2" />
         </div>
     </div>
 
@@ -57,8 +53,8 @@
                 <div class="progress-bar" style="width: {{ $collectionRate }}%;"></div>
             </div>
             <div class="d-flex justify-content-between mt-2 event-meta">
-                <span>&#8369;{{ number_format($collected) }} collected</span>
-                <span>&#8369;{{ number_format($unpaid) }} still unpaid</span>
+                <span>{{ \App\Support\Demo::peso($collected) }} collected</span>
+                <span>{{ \App\Support\Demo::peso($unpaid) }} still unpaid</span>
             </div>
         </div>
     </div>
@@ -82,17 +78,17 @@
                     @foreach ($approved as $event)
                         <tr>
                             <td><strong>{{ $event['title'] }}</strong></td>
-                            <td>&#8369;{{ number_format($event['expected']) }}</td>
-                            <td>&#8369;{{ number_format($event['collected']) }}</td>
-                            <td>&#8369;{{ number_format($event['unpaid']) }}</td>
-                            <td>&#8369;{{ number_format($event['budget']) }}</td>
+                            <td>{{ \App\Support\Demo::peso($event['expected']) }}</td>
+                            <td>{{ \App\Support\Demo::peso($event['collected']) }}</td>
+                            <td>{{ \App\Support\Demo::peso($event['unpaid']) }}</td>
+                            <td>{{ \App\Support\Demo::peso($event['budget']) }}</td>
                             <td>
-                                &#8369;{{ number_format($event['spent']) }}
+                                {{ \App\Support\Demo::peso($event['spent']) }}
                                 @if ($event['spent'] > $event['budget'])
                                     <span class="badge-status rejected">Over budget</span>
                                 @endif
                             </td>
-                            <td><strong class="{{ $event['balance'] < 0 ? 'text-danger' : 'text-brand' }}">&#8369;{{ number_format($event['balance']) }}</strong></td>
+                            <td><strong class="{{ $event['balance'] < 0 ? 'text-danger' : 'text-brand' }}">{{ \App\Support\Demo::peso($event['balance']) }}</strong></td>
                         </tr>
                     @endforeach
                 </tbody>

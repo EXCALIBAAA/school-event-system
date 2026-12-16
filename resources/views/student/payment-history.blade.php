@@ -4,9 +4,10 @@
 
 @section('content')
     @php
-        $profile = config('demo.profiles.Student');
-        $events = collect(config('demo.events'))->keyBy('id');
-        $history = collect(config('demo.payments'))->where('student', $profile['name']);
+        $profile = \App\Support\Demo::profile('Student');
+        $events = \App\Support\Demo::events()->keyBy('id');
+        $history = \App\Support\Demo::paymentsFor($profile['name']);
+
         $verified = $history->where('status', 'Verified')->sum('amount');
         $pending = $history->where('status', 'Pending')->count();
         $rejected = $history->where('status', 'Rejected')->count();
@@ -19,31 +20,15 @@
 
     <div class="row g-3 mb-4">
         <div class="col-sm-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-check2-circle"></i></div>
-                <div>
-                    <span class="stat-label">Verified amount</span>
-                    <span class="stat-value">&#8369;{{ number_format($verified) }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Verified amount"
+                         :value="\App\Support\Demo::peso($verified)"
+                         icon="bi-check2-circle" />
         </div>
         <div class="col-sm-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
-                <div>
-                    <span class="stat-label">Pending</span>
-                    <span class="stat-value">{{ $pending }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Pending" :value="$pending" icon="bi-hourglass-split" />
         </div>
         <div class="col-sm-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-x-circle"></i></div>
-                <div>
-                    <span class="stat-label">Rejected</span>
-                    <span class="stat-value">{{ $rejected }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Rejected" :value="$rejected" icon="bi-x-circle" />
         </div>
     </div>
 
@@ -66,7 +51,7 @@
                             <td>{{ date('M d, Y', strtotime($payment['date'])) }}</td>
                             <td>{{ $events[$payment['eventId']]['title'] ?? 'Event #' . $payment['eventId'] }}</td>
                             <td>{{ $payment['ref'] }}</td>
-                            <td>&#8369;{{ number_format($payment['amount']) }}</td>
+                            <td>{{ \App\Support\Demo::peso($payment['amount']) }}</td>
                             <td><span class="badge-status {{ strtolower($payment['status']) }}">{{ $payment['status'] }}</span></td>
                         </tr>
                     @empty

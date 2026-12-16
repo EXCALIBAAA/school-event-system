@@ -4,7 +4,7 @@
 
 @section('content')
     @php
-        $notes = collect(config('demo.notes'));
+        $notes = \App\Support\Demo::notes();
     @endphp
 
     <div class="mb-4">

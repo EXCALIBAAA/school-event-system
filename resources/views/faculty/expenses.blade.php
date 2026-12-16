@@ -4,11 +4,12 @@
 
 @section('content')
     @php
-        $events = collect(config('demo.events'))->where('status', 'Approved');
+        $events = \App\Support\Demo::approvedEvents();
         $eventsById = $events->keyBy('id');
-        $expenses = collect(config('demo.expenses'));
+        $expenses = \App\Support\Demo::expenses();
+
         $totalSpent = $expenses->sum('amount');
-        $overBudget = $events->filter(fn ($event) => $event['spent'] > $event['budget'])->count();
+        $overBudget = $events->filter(fn (array $event) => $event['spent'] > $event['budget'])->count();
     @endphp
 
     <div class="mb-4">
@@ -18,31 +19,22 @@
 
     <div class="row g-3 mb-4">
         <div class="col-sm-6 col-xl-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-receipt"></i></div>
-                <div>
-                    <span class="stat-label">Total expenses</span>
-                    <span class="stat-value" data-stat="total-expenses" data-format="money">&#8369;{{ number_format($totalSpent) }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Total expenses"
+                         :value="\App\Support\Demo::peso($totalSpent)"
+                         icon="bi-receipt"
+                         stat="total-expenses"
+                         format="money" />
         </div>
         <div class="col-sm-6 col-xl-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-list-check"></i></div>
-                <div>
-                    <span class="stat-label">Expense records</span>
-                    <span class="stat-value" data-stat="expense-records">{{ $expenses->count() }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Expense records"
+                         :value="$expenses->count()"
+                         icon="bi-list-check"
+                         stat="expense-records" />
         </div>
         <div class="col-sm-6 col-xl-4">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-exclamation-triangle"></i></div>
-                <div>
-                    <span class="stat-label">Events over budget</span>
-                    <span class="stat-value">{{ $overBudget }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Events over budget"
+                         :value="$overBudget"
+                         icon="bi-exclamation-triangle" />
         </div>
     </div>
 
@@ -73,7 +65,7 @@
                                         <div class="event-meta">{{ date('M d, Y', strtotime($expense['date'])) }}</div>
                                     </td>
                                     <td>{{ $expense['category'] }}</td>
-                                    <td class="text-end">&#8369;{{ number_format($expense['amount']) }}</td>
+                                    <td class="text-end">{{ \App\Support\Demo::peso($expense['amount']) }}</td>
                                 </tr>
                             @empty
                                 <tr><td colspan="4"><div class="empty-state"><i class="bi bi-receipt"></i>No expenses recorded.</div></td></tr>
@@ -118,7 +110,7 @@
                         <div class="mb-3">
                             <label class="form-label" for="expense-amount">Amount</label>
                             <div class="input-group">
-                                <span class="input-group-text">&#8369;</span>
+                                <span class="input-group-text">₱</span>
                                 <input class="form-control" id="expense-amount" name="amount" type="number" min="1" required>
                             </div>
                         </div>

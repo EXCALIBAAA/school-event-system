@@ -4,17 +4,18 @@
 
 @section('content')
     @php
-        $events = config('demo.events');
-        $eventId = (int) ($event ?? 0);
-        $current = collect($events)->firstWhere('id', $eventId) ?? $events[0];
+        $current = \App\Support\Demo::eventOrFail($event ?? null);
 
-        $profile = config('demo.profiles.Student');
-        $myPayments = collect(config('demo.payments'))
+        $profile = \App\Support\Demo::profile('Student');
+        $myPayments = \App\Support\Demo::payments()
             ->where('eventId', $current['id'])
             ->where('student', $profile['name']);
+
         $paid = $myPayments->where('status', 'Verified')->sum('amount');
         $pending = $myPayments->where('status', 'Pending')->sum('amount');
-        $remaining = max($current['fee'] - $paid - $pending, 0);
+        $settled = $paid + $pending;
+        $remaining = max($current['fee'] - $settled, 0);
+        $paidPct = \App\Support\Demo::percent($settled, $current['fee']);
     @endphp
 
     <div class="mb-3">
@@ -31,52 +32,47 @@
             </div>
             <p class="text-muted mb-0">{{ $current['desc'] }}</p>
         </div>
-        <button class="btn btn-brand"
-                data-action="pay-contribution"
-                data-event="{{ $current['id'] }}"
-                data-fee="{{ $current['fee'] }}"
-                data-title="{{ $current['title'] }}"
-                data-confirm="Submit &#8369;{{ number_format($current['fee']) }} for {{ $current['title'] }}?">
-            <i class="bi bi-cash-coin"></i> Pay contribution
-        </button>
+
+        @if ($remaining > 0)
+            <button class="btn btn-brand"
+                    data-action="pay-contribution"
+                    data-event="{{ $current['id'] }}"
+                    data-fee="{{ $remaining }}"
+                    data-title="{{ $current['title'] }}"
+                    data-confirm="Submit {{ \App\Support\Demo::peso($remaining) }} for {{ $current['title'] }}?">
+                <i class="bi bi-cash-coin"></i> Pay {{ \App\Support\Demo::peso($remaining) }}
+            </button>
+        @else
+            <span class="btn btn-light disabled" aria-disabled="true">
+                <i class="bi bi-check2-circle"></i> Contribution settled
+            </span>
+        @endif
     </div>
 
     <div class="row g-3 mb-3">
         <div class="col-md-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-calendar-event"></i></div>
-                <div>
-                    <span class="stat-label">Date</span>
-                    <span class="stat-value fs-6">{{ date('M d, Y', strtotime($current['date'])) }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Date"
+                         :value="date('M d, Y', strtotime($current['date']))"
+                         icon="bi-calendar-event"
+                         value-class="fs-6" />
         </div>
         <div class="col-md-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-geo-alt"></i></div>
-                <div>
-                    <span class="stat-label">Venue</span>
-                    <span class="stat-value fs-6">{{ $current['venue'] }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Venue"
+                         :value="$current['venue']"
+                         icon="bi-geo-alt"
+                         value-class="fs-6" />
         </div>
         <div class="col-md-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-cash"></i></div>
-                <div>
-                    <span class="stat-label">Contribution</span>
-                    <span class="stat-value fs-6">&#8369;{{ number_format($current['fee']) }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Contribution"
+                         :value="\App\Support\Demo::peso($current['fee'])"
+                         icon="bi-cash"
+                         value-class="fs-6" />
         </div>
         <div class="col-md-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi bi-people"></i></div>
-                <div>
-                    <span class="stat-label">Students expected</span>
-                    <span class="stat-value fs-6">{{ $current['students'] }}</span>
-                </div>
-            </div>
+            <x-stat-card label="Students expected"
+                         :value="$current['students']"
+                         icon="bi-people"
+                         value-class="fs-6" />
         </div>
     </div>
 
@@ -84,28 +80,28 @@
         <div class="col-lg-7">
             <div class="card h-100">
                 <div class="card-header">My contribution</div>
-                <div class="card-body" data-event-scope="{{ $current['id'] }}">
+                <div class="card-body" data-event-scope="{{ $current['id'] }}" data-fee="{{ $current['fee'] }}">
                     <div class="d-flex justify-content-between mb-1">
-                        <span class="text-muted">Paid</span>
-                        <strong data-field="paid">&#8369;{{ number_format($paid) }}</strong>
+                        <span class="text-muted">Settled</span>
+                        <strong data-field="settled">{{ \App\Support\Demo::peso($settled) }}</strong>
                     </div>
                     <div class="progress mb-3" role="progressbar" aria-label="Contribution progress"
-                         aria-valuenow="{{ $paid }}" aria-valuemin="0" aria-valuemax="{{ $current['fee'] }}">
-                        <div class="progress-bar" data-field="progress" style="width: {{ $current['fee'] > 0 ? min(100, ($paid / $current['fee']) * 100) : 0 }}%;"></div>
+                         aria-valuenow="{{ $settled }}" aria-valuemin="0" aria-valuemax="{{ $current['fee'] }}">
+                        <div class="progress-bar" data-field="progress" style="width: {{ $paidPct }}%;"></div>
                     </div>
 
                     <div class="row text-center">
                         <div class="col-4">
                             <div class="stat-label">Verified</div>
-                            <strong>&#8369;{{ number_format($paid) }}</strong>
+                            <strong>{{ \App\Support\Demo::peso($paid) }}</strong>
                         </div>
                         <div class="col-4">
                             <div class="stat-label">Pending</div>
-                            <strong data-field="pending">&#8369;{{ number_format($pending) }}</strong>
+                            <strong data-field="pending">{{ \App\Support\Demo::peso($pending) }}</strong>
                         </div>
                         <div class="col-4">
                             <div class="stat-label">Remaining</div>
-                            <strong data-field="remaining">&#8369;{{ number_format($remaining) }}</strong>
+                            <strong data-field="remaining">{{ \App\Support\Demo::peso($remaining) }}</strong>
                         </div>
                     </div>
                 </div>

@@ -4,7 +4,7 @@
 
 @section('content')
     @php
-        $events = collect(config('demo.events'));
+        $events = \App\Support\Demo::events();
         $submitted = $events->where('report', 'Submitted');
         $history = $events->whereIn('report', ['Returned', 'Approved']);
     @endphp
@@ -32,15 +32,15 @@
                             <div class="row g-2 my-3">
                                 <div class="col-4">
                                     <span class="stat-label">Collections</span>
-                                    <strong class="d-block">&#8369;{{ number_format($event['collected']) }}</strong>
+                                    <strong class="d-block">{{ \App\Support\Demo::peso($event['collected']) }}</strong>
                                 </div>
                                 <div class="col-4">
                                     <span class="stat-label">Expenses</span>
-                                    <strong class="d-block">&#8369;{{ number_format($event['spent']) }}</strong>
+                                    <strong class="d-block">{{ \App\Support\Demo::peso($event['spent']) }}</strong>
                                 </div>
                                 <div class="col-4">
                                     <span class="stat-label">Balance</span>
-                                    <strong class="d-block">&#8369;{{ number_format($event['balance']) }}</strong>
+                                    <strong class="d-block">{{ \App\Support\Demo::peso($event['balance']) }}</strong>
                                 </div>
                             </div>
 
@@ -50,7 +50,7 @@
                                         data-event="{{ $event['id'] }}"
                                         data-status="Approved"
                                         data-title="{{ $event['title'] }}"
-                                        data-balance="&#8369;{{ number_format($event['balance']) }}"
+                                        data-balance="{{ \App\Support\Demo::peso($event['balance']) }}"
                                         data-confirm="Approve this liquidation report?">
                                     <i class="bi bi-check2"></i> Approve
                                 </button>
@@ -59,7 +59,7 @@
                                         data-event="{{ $event['id'] }}"
                                         data-status="Returned"
                                         data-title="{{ $event['title'] }}"
-                                        data-balance="&#8369;{{ number_format($event['balance']) }}"
+                                        data-balance="{{ \App\Support\Demo::peso($event['balance']) }}"
                                         data-confirm="Return this report to the faculty?">
                                     <i class="bi bi-arrow-return-left"></i> Return
                                 </button>
@@ -83,7 +83,7 @@
                         <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
                             <div>
                                 <strong class="d-block">{{ $event['title'] }}</strong>
-                                <small class="text-muted">Balance &#8369;{{ number_format($event['balance']) }}</small>
+                                <small class="text-muted">Balance {{ \App\Support\Demo::peso($event['balance']) }}</small>
                             </div>
                             <span class="badge-status {{ strtolower($event['report']) }}">{{ $event['report'] }}</span>
                         </div>
