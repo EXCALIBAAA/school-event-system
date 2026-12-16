@@ -27,16 +27,16 @@
             <svg class="funds-chart" viewBox="0 0 520 150" role="img" aria-label="{{ $ariaLabel }}">
                 <defs>
                     <linearGradient id="{{ $chart['gradient'] }}" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#F08A24" stop-opacity=".32"/>
-                        <stop offset="100%" stop-color="#F08A24" stop-opacity="0"/>
+                        <stop offset="0%" stop-color="var(--vermilion)" stop-opacity=".26"/>
+                        <stop offset="100%" stop-color="var(--vermilion)" stop-opacity="0"/>
                     </linearGradient>
                 </defs>
                 <polygon points="{{ $chart['area'] }}" fill="url(#{{ $chart['gradient'] }})"/>
-                <polyline points="{{ $chart['line'] }}" fill="none" stroke="#F08A24" stroke-width="3"
+                <polyline points="{{ $chart['line'] }}" fill="none" stroke="var(--vermilion)" stroke-width="3"
                           stroke-linecap="round" stroke-linejoin="round"/>
                 @foreach ($chart['points'] as $point)
                     <circle cx="{{ $point[0] }}" cy="{{ $point[1] }}" r="4.5" fill="#fff"
-                            stroke="#F08A24" stroke-width="3"/>
+                            stroke="var(--vermilion)" stroke-width="3"/>
                 @endforeach
             </svg>
             <div class="chart-tooltip" style="left: {{ $chart['tooltipLeft'] }}%; top: {{ $chart['tooltipTop'] }}%;">

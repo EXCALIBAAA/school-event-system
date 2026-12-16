@@ -28,7 +28,8 @@
             <x-dash-stat label="Total Funds"
                          :value="\App\Support\Demo::peso($totalFunds)"
                          icon="bi-wallet2"
-                         delta="+8%" />
+                         delta="+8%"
+                         value-class="text-accent" />
         </div>
         <div class="col-sm-6 col-xl-3">
             <x-dash-stat label="Paid Contributions"

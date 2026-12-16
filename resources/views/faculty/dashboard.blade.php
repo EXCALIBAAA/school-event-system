@@ -27,7 +27,8 @@
             <x-dash-stat label="Total Collected"
                          :value="\App\Support\Demo::peso($totalCollected)"
                          icon="bi-wallet2"
-                         delta="+8%" />
+                         delta="+8%"
+                         value-class="text-accent" />
         </div>
         <div class="col-sm-6 col-xl-3">
             <x-dash-stat label="Total Expenses"
@@ -41,7 +42,8 @@
             <x-dash-stat label="Remaining Balance"
                          :value="\App\Support\Demo::peso($totalBalance)"
                          icon="bi-piggy-bank"
-                         delta="+12%" />
+                         delta="+12%"
+                         value-class="text-positive" />
         </div>
     </div>
 

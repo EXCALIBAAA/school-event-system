@@ -489,7 +489,7 @@
 
             preview.innerHTML =
                 '<div class="d-flex align-items-center gap-2 mt-4 mb-2">' +
-                '<i class="bi bi-eye text-brand"></i>' +
+                '<i class="bi bi-eye text-accent"></i>' +
                 '<strong>Your new proposal (preview)</strong>' +
                 '</div>' +
                 '<div class="card post-card">' +
@@ -501,7 +501,7 @@
                 '</div>' +
                 '<span class="badge-status pending">Pending</span>' +
                 '</div>' +
-                '<div class="post-cover post-cover-green">' + cover +
+                '<div class="post-cover post-cover-vermilion">' + cover +
                 '<div class="post-cover-text"><span class="post-cover-kicker">New proposal</span><h3>' + escapeHtml(title) + '</h3></div>' +
                 '</div>' +
                 '<div class="post-body">' +

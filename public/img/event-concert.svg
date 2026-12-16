@@ -1,31 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="presentation">
     <defs>
         <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#5B2A9E"/>
-            <stop offset="1" stop-color="#26134D"/>
-        </linearGradient>
-        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
-            <stop stop-color="#F2B233" stop-opacity=".55"/>
-            <stop offset="1" stop-color="#F2B233" stop-opacity="0"/>
+            <stop stop-color="#202124"/>
+            <stop offset="1" stop-color="#3F444B"/>
         </linearGradient>
     </defs>
     <rect width="160" height="120" fill="url(#bg)"/>
-    <path d="M54 0l18 86h-50z" fill="url(#beam)" opacity=".55"/>
-    <path d="M106 0l18 86h-50z" fill="url(#beam)" opacity=".4"/>
-    <circle cx="40" cy="20" r="10" fill="#FFD979" opacity=".9"/>
-    <circle cx="120" cy="24" r="8" fill="#FF9BD2" opacity=".8"/>
-    <g fill="#FFF4D8">
-        <path d="M76 38c0-7 6-12 12-12s12 5 12 12c0 8-6 16-12 22-6-6-12-14-12-22z"/>
-        <rect x="86" y="60" width="4" height="34" rx="2"/>
-        <path d="M90 60l18-8v10l-18 8z"/>
-        <circle cx="70" cy="94" r="6"/>
-        <circle cx="62" cy="106" r="3"/>
+    <circle cx="80" cy="54" r="36" fill="#FFFFFF" opacity=".12"/>
+    <path d="M12 32l136-16" stroke="#EA4335" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#EA4335">
+        <path d="M24 31l15 2-8 15z"/>
+        <path d="M58 27l15 2-8 15z"/>
+        <path d="M92 23l15 2-8 15z"/>
+        <path d="M126 19l15 2-8 15z"/>
     </g>
-    <g fill="#F2B233">
-        <circle cx="34" cy="66" r="3"/>
-        <circle cx="128" cy="58" r="3"/>
-        <rect x="24" y="44" width="7" height="7" rx="2" transform="rotate(22 27 47)"/>
-        <rect x="132" y="84" width="8" height="8" rx="2" transform="rotate(-18 136 88)"/>
-    </g>
-    <path d="M20 112h120" stroke="#9B6BE0" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    <rect x="34" y="74" width="92" height="32" rx="7" fill="#17181A" opacity=".6"/>
+    <rect x="44" y="64" width="72" height="9" rx="4" fill="#FFFFFF" opacity=".85"/>
+    <circle cx="54" cy="64" r="3" fill="#F59E0B"/>
+    <circle cx="80" cy="64" r="3" fill="#F59E0B"/>
+    <circle cx="106" cy="64" r="3" fill="#F59E0B"/>
+    <circle cx="55" cy="99" r="4" fill="#E8EAED" opacity=".8"/>
+    <circle cx="105" cy="99" r="4" fill="#E8EAED" opacity=".8"/>
 </svg>

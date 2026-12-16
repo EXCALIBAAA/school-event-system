@@ -14,11 +14,30 @@ system later.
 
 ## Design
 
-The interface uses the **EventFlow** visual identity: a navy sidebar (`#0F1B33`), cream canvas
-(`#F7F1E8`), and gold accents (`#F2B233`). All three role dashboards share one layout with
-stat cards, upcoming events, a funds chart drawn as inline SVG, a progress ring, and a recent
-activity feed. Event thumbnails and the header crowd artwork are local SVGs in `public/img/`,
-so the prototype works without remote images or chart libraries.
+The interface uses the **EventFlow** visual identity in a *Graphite & Vermilion* palette:
+
+| Role | Colour |
+|---|---|
+| Sidebar / dark surfaces | Ink `#202124` |
+| Hover / secondary dark | Graphite `#3F444B` |
+| Primary actions, active nav, financial highlights | Vermilion `#EA4335` |
+| Borders | Light Gray `#E8EAED` |
+| Cards | White `#FFFFFF` |
+| Page background | `#F5F5F5` |
+| Secondary text | `#71717A` |
+| Income / success | `#16A34A` |
+| Pending / warning | `#F59E0B` |
+
+Vermilion is deliberately reserved for primary actions, the active navigation item and the headline
+money figure on each dashboard — everything else stays graphite or ink. Cards use crisp borders
+instead of shadows for a minimalist, high-contrast look.
+
+Typography is **Inter** for the interface and **Poppins** for headings and dashboard titles.
+
+All three role dashboards share one layout with stat cards, upcoming events, a funds chart drawn as
+inline SVG, a progress ring, and a recent activity feed. Event thumbnails and the header crowd
+artwork are local SVGs in `public/img/`, so the prototype works without remote images or chart
+libraries.
 
 ## Roles
 

@@ -29,7 +29,8 @@
             <x-dash-stat label="Verified Payments"
                          :value="\App\Support\Demo::peso($verified)"
                          icon="bi-check2-circle"
-                         delta="on track" />
+                         delta="on track"
+                         value-class="text-positive" />
         </div>
         <div class="col-sm-6 col-xl-3">
             <x-dash-stat label="Pending Payments"
@@ -37,7 +38,8 @@
                          icon="bi-hourglass-split"
                          delta="awaiting review"
                          tone="flat"
-                         delta-icon="bi-collection" />
+                         delta-icon="bi-collection"
+                         value-class="text-pending" />
         </div>
         <div class="col-sm-6 col-xl-3">
             <x-dash-stat label="Events Joined"

@@ -94,7 +94,7 @@
 
                             <div class="col-12">
                                 <span class="form-label d-block">Cover preview</span>
-                                <div class="cover-preview post-cover post-cover-green">
+                                <div class="cover-preview post-cover post-cover-vermilion">
                                     <img id="cover-preview-image" alt="Cover preview" hidden>
                                     <div class="cover-preview-fallback" id="cover-preview-fallback">
                                         <i class="bi bi-image"></i> No image selected — a gradient cover will be used.

@@ -83,12 +83,12 @@
                             <td>{{ \App\Support\Demo::peso($event['unpaid']) }}</td>
                             <td>{{ \App\Support\Demo::peso($event['budget']) }}</td>
                             <td>
-                                {{ \App\Support\Demo::peso($event['spent']) }}
+                                <span class="text-accent">{{ \App\Support\Demo::peso($event['spent']) }}</span>
                                 @if ($event['spent'] > $event['budget'])
                                     <span class="badge-status rejected">Over budget</span>
                                 @endif
                             </td>
-                            <td><strong class="{{ $event['balance'] < 0 ? 'text-danger' : 'text-brand' }}">{{ \App\Support\Demo::peso($event['balance']) }}</strong></td>
+                            <td><strong class="{{ $event['balance'] < 0 ? 'text-negative' : 'text-positive' }}">{{ \App\Support\Demo::peso($event['balance']) }}</strong></td>
                         </tr>
                     @endforeach
                 </tbody>

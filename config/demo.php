@@ -35,7 +35,7 @@ $events = [
         'remarks' => '',
         'author' => $facultyName,
         'postedAt' => 'Nov 20, 2026',
-        'cover' => ['icon' => 'bi-flag-fill', 'gradient' => 'green'],
+        'cover' => ['icon' => 'bi-flag-fill', 'gradient' => 'graphite'],
     ],
     [
         'id' => 2,
@@ -54,7 +54,7 @@ $events = [
         'remarks' => '',
         'author' => $facultyName,
         'postedAt' => 'Dec 05, 2026',
-        'cover' => ['icon' => 'bi-flask-fill', 'gradient' => 'blue'],
+        'cover' => ['icon' => 'bi-flask-fill', 'gradient' => 'steel'],
     ],
     [
         'id' => 3,
@@ -73,7 +73,7 @@ $events = [
         'remarks' => '',
         'author' => $facultyName,
         'postedAt' => 'Nov 28, 2026',
-        'cover' => ['icon' => 'bi-trophy-fill', 'gradient' => 'gold'],
+        'cover' => ['icon' => 'bi-trophy-fill', 'gradient' => 'vermilion'],
     ],
     [
         'id' => 4,
@@ -92,7 +92,7 @@ $events = [
         'remarks' => '',
         'author' => $facultyName,
         'postedAt' => 'Dec 01, 2026',
-        'cover' => ['icon' => 'bi-music-note-beamed', 'gradient' => 'purple'],
+        'cover' => ['icon' => 'bi-music-note-beamed', 'gradient' => 'slate'],
     ],
 ];
 

@@ -32,7 +32,7 @@
             </div>
             <div class="progress" role="progressbar"
                  aria-valuenow="{{ (int) round($progress['attendance']) }}" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar navy" style="width: {{ $progress['attendance'] }}%;"></div>
+                <div class="progress-bar ink" style="width: {{ $progress['attendance'] }}%;"></div>
             </div>
         </div>
     </div>

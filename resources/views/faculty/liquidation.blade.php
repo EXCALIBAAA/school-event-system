@@ -42,7 +42,7 @@
                         </div>
                         <div class="d-flex justify-content-between py-1">
                             <span class="text-muted">Remaining balance</span>
-                            <strong class="text-brand">{{ \App\Support\Demo::peso($event['balance']) }}</strong>
+                            <strong class="text-accent">{{ \App\Support\Demo::peso($event['balance']) }}</strong>
                         </div>
 
                         @if ($event['report'] === 'Returned' && $event['remarks'])
